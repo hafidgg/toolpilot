@@ -7,3 +7,8 @@ out
 *.log
 *.tsbuildinfo
 data/gsc/
+
+# Cloudflare / OpenNext build output
+.open-next
+.wrangler
+.dev.vars

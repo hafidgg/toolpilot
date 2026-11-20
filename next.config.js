@@ -1,3 +1,8 @@
+// Preview builds (e.g. the Cloudflare test deployment) must never be indexed.
+// Set TOOLPILOT_NOINDEX=1 at BUILD time for a preview. Unset (the default,
+// and the production setting) means no X-Robots-Tag header is added.
+const noindexPreview = process.env.TOOLPILOT_NOINDEX === "1";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -13,6 +18,9 @@ const nextConfig = {
             key: "Permissions-Policy",
             value: "camera=(), microphone=(), geolocation=(), interest-cohort=()",
           },
+          ...(noindexPreview
+            ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }]
+            : []),
         ],
       },
     ];
