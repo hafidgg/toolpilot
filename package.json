@@ -8,9 +8,9 @@
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
-    "cf:build": "opennextjs-cloudflare build && node scripts/cf-postbuild.mjs",
-    "cf:preview": "opennextjs-cloudflare build && node scripts/cf-postbuild.mjs && opennextjs-cloudflare preview",
-    "cf:upload-preview": "opennextjs-cloudflare build && node scripts/cf-postbuild.mjs && opennextjs-cloudflare upload",
+    "cf:build": "node scripts/cf-ga-guard.mjs pre && opennextjs-cloudflare build && node scripts/cf-postbuild.mjs && node scripts/cf-ga-guard.mjs post",
+    "cf:preview": "node scripts/cf-ga-guard.mjs pre && opennextjs-cloudflare build && node scripts/cf-postbuild.mjs && node scripts/cf-ga-guard.mjs post && opennextjs-cloudflare preview",
+    "cf:upload-preview": "node scripts/cf-ga-guard.mjs pre && opennextjs-cloudflare build && node scripts/cf-postbuild.mjs && node scripts/cf-ga-guard.mjs post && opennextjs-cloudflare upload",
     "parity": "node scripts/cf-parity.mjs"
   },
   "dependencies": {
