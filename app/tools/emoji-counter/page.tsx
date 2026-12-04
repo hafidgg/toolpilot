@@ -8,62 +8,71 @@ import Examples from "@/components/Examples";
 import Faq from "@/components/Faq";
 
 export const metadata: Metadata = {
-  title: "Emoji Counter — Free Tool to Count Emojis in Text",
-  description:
-    "Free emoji counter: paste a caption, bio, or comment to count every emoji, see which ones repeat, and check total characters. No signup needed.",
+  title: "Emoji Counter: Count Total and Unique Emojis",
+  description: "Count emojis in captions, bios or comments. Skin tones, flags and combined emoji count as one. See per-emoji totals and copy the result.",
   alternates: { canonical: "/tools/emoji-counter" },
   twitter: {
     card: "summary_large_image",
-    title: "Emoji Counter — Free Tool to Count Emojis in Text",
-    description: "Free emoji counter: paste a caption, bio, or comment to count every emoji, see which ones repeat, and check total characters. No signup needed.",
+    title: "Emoji Counter: Count Total and Unique Emojis",
+    description: "Count emojis in captions, bios or comments. Skin tones, flags and combined emoji count as one. See per-emoji totals and copy the result.",
   },
 };
 
 const howToSteps = [
   { text: "Paste your caption, bio, or comment into the box." },
-  { text: "Check the total emoji count shown above the breakdown." },
+  { text: "Check the emoji count, unique emoji count and emoji density in the result panel." },
   { text: "Review the breakdown to see which specific emoji repeat and how often." },
-  { text: "Trim repeated or excess emoji if the total feels heavy for the platform you're posting to." },
+  { text: "Trim repeated or excess emoji if the total feels heavy, or use Copy result to save the summary." },
 ];
 
 const exampleItems = [
   {
-    title: "Checking an Instagram caption",
+    title: "A launch caption: “Launching our new drop today 🚀🔥 so excited!! 🎉🎉”",
     description:
-      "See exactly how many emoji you've used before posting, so a caption doesn't read as cluttered or spammy.",
+      "4 emoji, 3 unique (🎉 appears twice). The text is 47 characters, 4 of them emoji, so emoji density is 8.5%.",
   },
   {
-    title: "Auditing a bio for repetition",
+    title: "Skin tones and flags: “Proud of my team 👩🏽‍💻🇫🇷👍🏽”",
     description:
-      "The breakdown shows which emoji you reuse most — useful for spotting habits you didn't realize you had.",
+      "3 emoji, but they use 8 characters: 👩🏽‍💻 is 4 code points, 🇫🇷 is 2 and 👍🏽 is 2. The whole text is 25 characters.",
   },
   {
-    title: "Checking emoji cost against a character limit",
+    title: "Keycaps and legal symbols: “Rate us 1️⃣ to 5️⃣ ⭐⭐⭐ — Acme™”",
     description:
-      "Some emoji use more than one character internally — this tool shows the real character cost, not just a visual count.",
+      "5 emoji: two keycaps and three stars. The plain ™ in “Acme™” is not counted, because it has no emoji-style marker.",
   },
 ];
 
 const faqItems = [
   {
-    question: "How many emoji is too many in a caption?",
+    question: "Does an emoji with a skin tone count as one emoji?",
     answer:
-      "There's no universal number, but engagement tends to plateau or dip past roughly five to seven emoji in a single caption, and it varies by platform and audience norms.",
+      "Yes. 👍🏽 is counted as one emoji, even though it is stored as two Unicode code points (the hand plus the skin-tone modifier). Its character cost is shown as 2.",
   },
   {
-    question: "Is this emoji counter free?",
+    question: "Do flags and combined emoji like 👨‍👩‍👧 count as one?",
     answer:
-      "Yes, completely free with no signup required.",
+      "Yes. A flag such as 🇫🇷 is two regional-indicator characters, and 👨‍👩‍👧 is three emoji joined by invisible zero-width joiners. Each displays as one emoji, so each is counted once.",
   },
   {
-    question: "Does it work on mobile?",
+    question: "Why is the character count higher than the emoji count?",
     answer:
-      "Yes — it works the same way on a phone browser as on desktop, including pasting emoji from your phone's keyboard.",
+      "Many emoji are built from several Unicode code points. The emoji count shows how many emoji you see; Emoji Characters shows how many code points they use. Platforms may count characters differently again, so check against the app you post to.",
   },
   {
-    question: "Is my text stored or sent anywhere?",
+    question: "What is emoji density?",
     answer:
-      "No. Everything is calculated in your browser using JavaScript — nothing you paste is transmitted to a server.",
+      "The share of your text's characters taken up by emoji: emoji characters divided by total characters, as a percentage. Characters are counted as Unicode code points.",
+  },
+  {
+    question: "Is my text sent anywhere?",
+    answer:
+      "Your text is processed in your browser and is not sent to a server.",
+  },
+  {
+    question: "Is it free, and does it work on mobile?",
+    answer:
+      "Yes to both. It's free with no signup, and works in a phone browser, including emoji pasted from your phone's keyboard.",
   },
 ];
 
@@ -109,14 +118,6 @@ export default function EmojiCounterPage() {
             word.
           </p>
           <p>
-            There&apos;s also a readability ceiling. Research from social
-            platforms and creator tooling teams consistently points to the
-            same pattern: a handful of well-placed emoji improve scroll-stop
-            rate and skimmability, but past roughly three to five per
-            caption, engagement tends to plateau or dip as the text starts
-            to read as cluttered.
-          </p>
-          <p>
             This tool exists for a simple reason — most text editors won&apos;t
             tell you your real emoji count, and copy-pasting into a
             platform&apos;s composer to check is slow. Paste your draft here
@@ -142,9 +143,36 @@ export default function EmojiCounterPage() {
       </div>
 
       <div className="mt-20 max-w-2xl">
-        <h2 className="h2-section mb-4">Limitations</h2>
+        <h2 className="h2-section mb-4">How emojis are counted</h2>
         <div className="space-y-3 text-sm text-muted leading-relaxed">
-          <p>Emoji detection uses Unicode pattern matching, which covers the vast majority of standard emoji but may not correctly identify very new emoji or unusual multi-part emoji sequences added to Unicode after this tool was last updated.</p>
+          <p>
+            The counter splits your text into the characters you actually see
+            (Unicode grapheme clusters) and counts each one that is an emoji.
+            That means:
+          </p>
+          <ul className="list-disc pl-5 space-y-1.5">
+            <li>Skin-tone emoji like 👍🏽 count as one.</li>
+            <li>Emoji joined with zero-width joiners, like 👨‍👩‍👧 or 👩🏽‍💻, count as one.</li>
+            <li>Flags like 🇫🇷 (two regional-indicator letters) count as one.</li>
+            <li>Keycaps like 1️⃣ count as one; plain digits, # and * do not.</li>
+            <li>
+              Symbols that also have a plain-text form, like ❤ ✔ ☺, are
+              counted even without the invisible emoji-style marker (U+FE0F),
+              because most phones and apps show them as emoji.
+            </li>
+            <li>
+              The exception is © ® ™: they count only when followed by U+FE0F,
+              so ordinary legal symbols in your text are not counted.
+            </li>
+          </ul>
+          <p>
+            Character figures (total, emoji characters, density) are counted in
+            Unicode code points, so one emoji can cost several characters.
+            Platforms may count differently. In older browsers without grapheme
+            splitting, a pattern-based fallback applies the same rules. Emoji
+            added to Unicode after your browser was last updated may not be
+            recognized.
+          </p>
         </div>
       </div>
 

@@ -1,30 +1,88 @@
-// Rough emoji-detection regex covering the common Unicode emoji ranges.
-const EMOJI_REGEX =
-  /(\p{Emoji_Presentation}|\p{Extended_Pictographic})(\u200D(\p{Emoji_Presentation}|\p{Extended_Pictographic}))*/gu;
+// Emoji counting works on user-perceived characters (grapheme clusters), so a
+// skin-tone emoji, a flag, a keycap or a ZWJ sequence counts as ONE emoji.
+// Rules:
+// - A cluster is an emoji if it contains an Extended_Pictographic or
+//   Emoji_Presentation code point, a regional-indicator pair (flag) or a
+//   keycap mark (U+20E3).
+// - Text-style pictographs without U+FE0F (e.g. ❤ ✔ ☺) ARE counted, since most
+//   devices render them as emoji.
+// - Exception: © ® ™ count only when followed by U+FE0F (emoji style), so
+//   ordinary legal symbols in text are not counted.
+const EMOJI_CHAR = /[\p{Extended_Pictographic}\p{Emoji_Presentation}\p{Regional_Indicator}⃣]/u;
+const TEXT_SYMBOLS = new Set(["©", "®", "™"]);
+
+// Fallback when Intl.Segmenter is unavailable: matches whole emoji sequences.
+const PART = String.raw`(?:\p{Extended_Pictographic}|\p{Emoji_Presentation})(?:️|\p{Emoji_Modifier})?`;
+const EMOJI_SEQUENCE_REGEX = new RegExp(
+  String.raw`\p{Regional_Indicator}{2}|[0-9#*]️?⃣|${PART}[\u{E0020}-\u{E007F}]*(?:‍${PART})*`,
+  "gu"
+);
+
+function isEmojiCluster(cluster: string): boolean {
+  if (!EMOJI_CHAR.test(cluster)) return false;
+  const first = Array.from(cluster)[0];
+  if (TEXT_SYMBOLS.has(first) && !cluster.includes("️")) return false;
+  return true;
+}
+
+/** Splits text into emoji sequences. Exported for tests. */
+export function extractEmojis(input: string, useSegmenter = true): string[] {
+  const Seg = (Intl as { Segmenter?: typeof Intl.Segmenter }).Segmenter;
+  if (useSegmenter && typeof Seg === "function") {
+    const out: string[] = [];
+    for (const { segment } of new Seg(undefined, { granularity: "grapheme" }).segment(input)) {
+      if (isEmojiCluster(segment)) out.push(segment);
+    }
+    return out;
+  }
+  return (input.match(EMOJI_SEQUENCE_REGEX) ?? []).filter(isEmojiCluster);
+}
 
 export interface EmojiCountResult {
+  /** Unicode code points in the whole input. */
   totalCharacters: number;
+  /** Visible emoji (each sequence counts once). */
   emojiCount: number;
+  uniqueEmojiCount: number;
+  /** Code points used by emoji (a 👍🏽 uses 2). */
+  emojiCharacters: number;
   textCharacters: number;
+  /** emojiCharacters / totalCharacters × 100, rounded to 1 decimal. */
+  emojiDensity: number;
   uniqueEmojis: { emoji: string; count: number }[];
 }
 
-export function countEmojis(input: string): EmojiCountResult {
-  const matches = input.match(EMOJI_REGEX) ?? [];
+export function countEmojis(input: string, useSegmenter = true): EmojiCountResult {
+  const matches = extractEmojis(input, useSegmenter);
   const counts = new Map<string, number>();
-  for (const m of matches) {
-    counts.set(m, (counts.get(m) ?? 0) + 1);
-  }
+  for (const m of matches) counts.set(m, (counts.get(m) ?? 0) + 1);
   const uniqueEmojis = Array.from(counts.entries())
     .map(([emoji, count]) => ({ emoji, count }))
     .sort((a, b) => b.count - a.count);
-
+  const totalCharacters = Array.from(input).length;
+  const emojiCharacters = matches.reduce((n, m) => n + Array.from(m).length, 0);
   return {
-    totalCharacters: Array.from(input).length,
+    totalCharacters,
     emojiCount: matches.length,
-    textCharacters: Array.from(input).length - matches.join("").length,
+    uniqueEmojiCount: uniqueEmojis.length,
+    emojiCharacters,
+    textCharacters: totalCharacters - emojiCharacters,
+    emojiDensity: totalCharacters === 0 ? 0 : Math.round((emojiCharacters / totalCharacters) * 1000) / 10,
     uniqueEmojis,
   };
+}
+
+/** Plain-text summary for the copy button. */
+export function formatEmojiSummary(r: EmojiCountResult): string {
+  const lines = [
+    `Emoji count: ${r.emojiCount}`,
+    `Unique emoji: ${r.uniqueEmojiCount}`,
+    `Emoji density: ${r.emojiDensity}% of ${r.totalCharacters} characters`,
+  ];
+  if (r.uniqueEmojis.length) {
+    lines.push(`Breakdown: ${r.uniqueEmojis.map((e) => `${e.emoji} ×${e.count}`).join(", ")}`);
+  }
+  return lines.join("\n");
 }
 
 export interface PlatformLimit {

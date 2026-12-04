@@ -1,12 +1,24 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { countEmojis } from "@/lib/content-calculations";
+import { countEmojis, formatEmojiSummary } from "@/lib/content-calculations";
 
 export default function EmojiCounter() {
   const [text, setText] = useState("Launching our new drop today 🚀🔥 so excited!! 🎉🎉");
 
+  const [copied, setCopied] = useState(false);
+
   const result = useMemo(() => countEmojis(text), [text]);
+
+  async function copyResult() {
+    try {
+      await navigator.clipboard.writeText(formatEmojiSummary(result));
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1500);
+    } catch {
+      setCopied(false);
+    }
+  }
 
   return (
     <div className="grid md:grid-cols-2 gap-6">
@@ -21,7 +33,16 @@ export default function EmojiCounter() {
       </div>
 
       <div className="panel terminal-grid p-6">
-        <span className="eyebrow">Result</span>
+        <div className="flex items-center justify-between">
+          <span className="eyebrow">Result</span>
+          <button
+            type="button"
+            onClick={copyResult}
+            className="text-xs border border-line-soft rounded-md px-2.5 py-1 text-muted hover:text-ink"
+          >
+            {copied ? "Copied" : "Copy result"}
+          </button>
+        </div>
         <div className="mt-4 space-y-5">
           <div className="flex items-baseline justify-between border-b border-line-soft pb-4">
             <span className="text-sm text-muted">Emoji Count</span>
@@ -31,9 +52,15 @@ export default function EmojiCounter() {
           </div>
 
           <div className="grid grid-cols-2 gap-4">
+            <Metric label="Unique Emoji" value={String(result.uniqueEmojiCount)} />
+            <Metric label="Emoji Density" value={`${result.emojiDensity}%`} />
             <Metric label="Total Characters" value={String(result.totalCharacters)} />
-            <Metric label="Text Characters" value={String(result.textCharacters)} />
+            <Metric label="Emoji Characters" value={String(result.emojiCharacters)} />
           </div>
+
+          <p className="text-[11px] text-faint">
+            Density = emoji characters ÷ total characters (Unicode code points).
+          </p>
 
           <div>
             <div className="text-[11px] uppercase tracking-wider text-faint mb-2">

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import InstagramCaptionFormatter from "@/components/calculators/InstagramCaptionFormatter";
 import Faq from "@/components/Faq";
@@ -53,6 +54,13 @@ export default function InstagramCaptionFormatterPage() {
       </div>
 
       <div className="mt-20 max-w-2xl">
+        <p className="mb-6 text-sm text-muted">
+          Want to know how many emoji your text has and which ones repeat? Try the{" "}
+          <Link href="/tools/emoji-counter" className="underline hover:text-ink">
+            Emoji Counter
+          </Link>
+          .
+        </p>
         <RelatedTools categorySlug="social-media-tools" currentSlug="instagram-caption-formatter" />
       </div>
     </div>

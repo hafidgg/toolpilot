@@ -59,7 +59,11 @@ export default function ComparePage() {
           tell you why it&apos;s longer than expected. If a short-looking
           caption is eating your limit fast, it&apos;s often because emoji
           are costing more than one character each, which is exactly what
-          the emoji breakdown reveals.
+          the{" "}
+          <Link href="/tools/emoji-counter" className="underline hover:text-ink">
+            emoji counter&apos;s breakdown
+          </Link>{" "}
+          reveals.
         </p>
         <p>
           In practice, the two tools work well together: draft in a

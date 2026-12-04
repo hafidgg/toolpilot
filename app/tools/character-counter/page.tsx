@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import CharacterCounter from "@/components/calculators/CharacterCounter";
 import ToolPageHeader from "@/components/ToolPageHeader";
@@ -155,6 +156,13 @@ export default function CharacterCounterPage() {
       </div>
 
       <div className="mt-20 max-w-2xl">
+        <p className="mb-6 text-sm text-muted">
+          Want to know how many emoji your text has and which ones repeat? Try the{" "}
+          <Link href="/tools/emoji-counter" className="underline hover:text-ink">
+            Emoji Counter
+          </Link>
+          .
+        </p>
         <RelatedTools categorySlug="text-tools" currentSlug="character-counter" />
       </div>
       <div className="mt-6 max-w-2xl">
