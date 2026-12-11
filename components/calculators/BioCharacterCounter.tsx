@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { charCount, BIO_LIMITS, UNVERIFIED_LIMIT_LABEL } from "@/lib/content-calculations";
+import { formatNumber } from "@/lib/format";
 
 export default function BioCharacterCounter() {
   const [text, setText] = useState("");
@@ -34,7 +35,7 @@ export default function BioCharacterCounter() {
                 <div className="flex items-baseline justify-between mb-1.5">
                   <span className="text-sm text-ink">{p.label}</span>
                   <span className={`readout text-xs ${over ? "text-loss" : "text-muted"}`}>
-                    {length}/{p.limit}
+                    {formatNumber(length)}/{formatNumber(p.limit)}
                   </span>
                 </div>
                 <div className="h-1.5 w-full bg-raised border border-line-soft rounded-full overflow-hidden">

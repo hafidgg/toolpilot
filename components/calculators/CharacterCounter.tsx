@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { charCount, PLATFORM_LIMITS, UNVERIFIED_LIMIT_LABEL } from "@/lib/content-calculations";
+import { formatNumber } from "@/lib/format";
 
 export default function CharacterCounter() {
   const [text, setText] = useState("");
@@ -38,7 +39,7 @@ export default function CharacterCounter() {
                       over ? "text-loss" : "text-muted"
                     }`}
                   >
-                    {length}/{p.limit.toLocaleString()}
+                    {formatNumber(length)}/{formatNumber(p.limit)}
                   </span>
                 </div>
                 <div className="h-1.5 w-full bg-raised border border-line-soft rounded-full overflow-hidden">

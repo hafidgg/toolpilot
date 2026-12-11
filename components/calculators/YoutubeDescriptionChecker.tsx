@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { checkYoutubeDescription } from "@/lib/content-calculations";
+import { formatNumber } from "@/lib/format";
 
 export default function YoutubeDescriptionChecker() {
   const [description, setDescription] = useState("");
@@ -47,7 +48,7 @@ export default function YoutubeDescriptionChecker() {
           </div>
 
           <div className={`text-xs ${result.totalStatus === "too-long" ? "text-loss font-semibold" : "text-faint"}`}>
-            Official limit: {result.length.toLocaleString()} / 5,000 characters. {result.totalMessage}
+            Official limit: {formatNumber(result.length)} / 5,000 characters. {result.totalMessage}
           </div>
         </div>
       </div>

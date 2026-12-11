@@ -27,10 +27,12 @@ export default function AboutPage() {
         </p>
         <p>
           Everything on this site runs client-side in your browser. Nothing
-          you type into a tool is sent to a server or stored anywhere,
-          except the Open Graph Preview tool, which sends the URL you enter
-          to our server so it can fetch the public page you ask it to check
-          (our hosting provider may keep request logs that include that URL).
+          you type into a tool is sent to our server or saved, except the
+          Open Graph Preview tool, which sends the URL you enter to our
+          server so it can fetch the public page you ask it to check (our
+          hosting provider may keep request logs that include that URL). To
+          show your recently used tools, your browser keeps a short list of
+          the tools you opened in local storage; it never leaves your device.
         </p>
       </div>
 

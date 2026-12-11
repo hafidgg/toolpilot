@@ -121,7 +121,7 @@ export const guides: Guide[] = [
       {
         heading: "Long-form text needs restructuring, not just trimming",
         paragraphs: [
-          "LinkedIn posts fold behind \"see more\" after roughly 210 characters on mobile (approximate, varies by device; not documented by LinkedIn) — the LinkedIn Post Formatter shows roughly where that falls in your draft. For genuinely long-form ideas meant for X, the Twitter/X Thread Splitter breaks text into numbered, 280-character posts automatically, without ever cutting a post in the middle of a word.",
+          "LinkedIn posts fold behind \"see more\" after roughly 210 characters on mobile (approximate, varies by device; not documented by LinkedIn) — the LinkedIn Post Formatter shows roughly where that falls in your draft. For genuinely long-form ideas meant for X, the Twitter/X Thread Splitter breaks text into numbered, 280-character posts (the commonly cited X limit) automatically, without ever cutting a post in the middle of a word.",
         ],
       },
       {
