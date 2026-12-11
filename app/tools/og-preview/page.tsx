@@ -58,7 +58,7 @@ const faqItems = [
   {
     question: "Is the URL I enter stored anywhere?",
     answer:
-      "The URL is sent to our server so it can fetch that page's meta tags — this is the one tool on the site that works this way, since a browser can't read another site's HTML tags directly. We don't log or store the URLs submitted.",
+      "The URL is sent to our server so it can fetch that page's meta tags. This is the one tool on the site that works this way, because a browser can't read another site's HTML directly. We don't save submitted URLs ourselves, but our hosting provider (Cloudflare) may keep request logs, which can include the URL you check.",
   },
 ];
 

@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 const howToSteps = [
   { text: "Type your draft title into the box." },
   { text: "Watch the character count and color indicator update as you type." },
-  { text: "Check the search-result preview to see how it'll actually appear." },
+  { text: "Check the search-result preview to see an illustration of how it might look." },
   { text: "Amber or red is our rule of thumb for long titles; a red \"over limit\" warning means it exceeds YouTube's 100-character limit." },
 ];
 

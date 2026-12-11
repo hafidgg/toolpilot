@@ -19,7 +19,7 @@ export default function PrivacyPolicyPage() {
         Privacy Policy
       </h1>
       <p className="mt-2 text-xs text-faint font-mono">
-        Last updated: October 31, 2026
+        Last updated: December 11, 2026
       </p>
 
       <div className="mt-8 space-y-6 text-sm text-muted leading-relaxed">
@@ -145,17 +145,18 @@ export default function PrivacyPolicyPage() {
             Hosting
           </h2>
           <p>
-            The site is hosted by Vercel. As with any web host, Vercel
-            processes technical request information, such as IP address,
-            browser user agent, and the page requested, in order to deliver
-            the site and keep it secure. See{" "}
+            The site is hosted on Cloudflare Workers. As with any web host,
+            Cloudflare processes technical request information, such as IP
+            address, browser user agent, and the page requested, in order to
+            deliver the site and keep it secure. Cloudflare may keep request
+            logs. See{" "}
             <a
-              href="https://vercel.com/legal/privacy-policy"
+              href="https://www.cloudflare.com/privacypolicy/"
               className="text-accent hover:underline"
               target="_blank"
               rel="noopener noreferrer"
             >
-              Vercel&apos;s Privacy Policy
+              Cloudflare&apos;s Privacy Policy
             </a>
             .
           </p>

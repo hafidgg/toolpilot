@@ -75,8 +75,10 @@ export default function Home() {
           <h2 className="eyebrow">Why these tools</h2>
           <div className="mt-4 grid md:grid-cols-3 gap-8 text-sm text-muted leading-relaxed">
             <p>
-              No account, no email, no tracking. Every calculation runs in
-              your browser — nothing you enter is sent anywhere.
+              No account and no email required. Every tool except OG Preview
+              runs entirely in your browser, so what you type isn&apos;t sent to
+              a server. OG Preview sends the URL you enter to our server so it
+              can fetch that page&apos;s meta tags.
             </p>
             <p>
               Single-purpose by design. Each tool does one job well instead

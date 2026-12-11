@@ -16,8 +16,7 @@ export default function Footer() {
               </span>
             </Link>
             <p className="mt-3 text-xs text-muted leading-relaxed">
-              Free, instant tools for content creators. No signup, no
-              tracking.
+              Free, instant tools for content creators. No signup required.
             </p>
           </div>
 
