@@ -143,6 +143,12 @@ export const categories: CategoryMeta[] = [
         title: "YouTube Channel ID Finder",
         shortDescription: "Read the handle, channel ID or custom URL in a channel link. It doesn't look up the ID behind a handle.",
       },
+      {
+        slug: "video-script-length-calculator",
+        title: "Video Script Length Calculator",
+        shortDescription:
+          "Estimate how long a script takes to say at your pace, with pauses, and check it against YouTube length limits.",
+      },
     ],
   },
   {

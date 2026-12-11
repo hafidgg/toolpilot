@@ -7,7 +7,14 @@ export interface FaqItem {
   answer: string;
 }
 
-export default function Faq({ items }: { items: FaqItem[] }) {
+export default function Faq({
+  items,
+  includeSchema = true,
+}: {
+  items: FaqItem[];
+  /** Set false to omit the FAQPage JSON-LD. Defaults to true. */
+  includeSchema?: boolean;
+}) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const jsonLd = {
@@ -25,10 +32,12 @@ export default function Faq({ items }: { items: FaqItem[] }) {
 
   return (
     <div>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      {includeSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      )}
       <div className="divide-y divide-line-soft border-t border-b border-line-soft">
         {items.map((item, i) => {
           const isOpen = openIndex === i;

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import WordCounter from "@/components/calculators/WordCounter";
 import Faq from "@/components/Faq";
 import ToolPageHeader from "@/components/ToolPageHeader";
@@ -122,6 +123,10 @@ export default function WordCounterPage() {
       <div className="mt-20 max-w-2xl">
         <RelatedTools categorySlug="text-tools" currentSlug="word-counter" />
       </div>
+      <p className="mt-6 max-w-2xl text-sm text-muted">
+        Writing a video script? Estimate its spoken length with the{" "}
+        <Link href="/tools/video-script-length-calculator" className="text-accent hover:underline">Video Script Length Calculator</Link>.
+      </p>
       <div className="mt-6 max-w-2xl">
         <RelatedGuide href="/blog/word-count-without-padding" title="How to Hit an Exact Word Count Without Padding" type="article" />
       </div>

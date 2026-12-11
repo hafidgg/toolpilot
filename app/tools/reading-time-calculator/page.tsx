@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import ReadingTimeCalculator from "@/components/calculators/ReadingTimeCalculator";
 import Faq from "@/components/Faq";
 import ToolPageHeader from "@/components/ToolPageHeader";
@@ -60,6 +61,10 @@ export default function ReadingTimeCalculatorPage() {
       <div className="mt-20 max-w-2xl">
         <RelatedTools categorySlug="text-tools" currentSlug="reading-time-calculator" />
       </div>
+      <p className="mt-6 max-w-2xl text-sm text-muted">
+        Timing a video voiceover? Try the{" "}
+        <Link href="/tools/video-script-length-calculator" className="text-accent hover:underline">Video Script Length Calculator</Link>.
+      </p>
     </div>
   );
 }

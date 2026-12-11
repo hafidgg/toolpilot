@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import YoutubeDescriptionChecker from "@/components/calculators/YoutubeDescriptionChecker";
 import Faq from "@/components/Faq";
 import ToolPageHeader from "@/components/ToolPageHeader";
@@ -55,6 +56,10 @@ export default function YoutubeDescriptionCheckerPage() {
       <div className="mt-20 max-w-2xl">
         <RelatedTools categorySlug="youtube-tools" currentSlug="youtube-description-checker" />
       </div>
+      <p className="mt-6 max-w-2xl text-sm text-muted">
+        Planning the video itself? Check its spoken length with the{" "}
+        <Link href="/tools/video-script-length-calculator" className="text-accent hover:underline">Video Script Length Calculator</Link>.
+      </p>
     </div>
   );
 }
