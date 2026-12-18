@@ -37,20 +37,20 @@ export function optimizeFileName(input: string): FileNameResult {
 
 export interface MetaDescriptionResult {
   length: number;
-  status: "too-short" | "good" | "too-long";
+  status: "empty" | "short" | "good" | "long";
   message: string;
 }
 
 export function checkMetaDescription(text: string): MetaDescriptionResult {
   const length = Array.from(text).length;
   if (length === 0) {
-    return { length, status: "too-short", message: "Start typing your meta description." };
+    return { length, status: "empty", message: "Start typing your meta description." };
   }
   if (length < 120) {
     return {
       length,
-      status: "too-short",
-      message: "Under 120 characters — you have room to add more detail.",
+      status: "short",
+      message: "Short: you may have room to add detail. Google sets no minimum length.",
     };
   }
   if (length <= 155) {
@@ -62,7 +62,7 @@ export function checkMetaDescription(text: string): MetaDescriptionResult {
   }
   return {
     length,
-    status: "too-long",
+    status: "long",
     message: "Past the ~155-character rule of thumb — may be truncated, depending on device width.",
   };
 }

@@ -37,7 +37,7 @@ const exampleItems = [
   {
     title: "Writing a meta description",
     description:
-      "Google has no fixed meta description limit and truncates snippets to fit the device width; ~155 characters is a common rule of thumb — check length before publishing a page.",
+      "Google has no fixed meta description limit and truncates snippets to fit the device width; ~155 characters is a common rule of thumb — check length with the [Meta Description Checker](/tools/meta-description-checker) before publishing a page.",
   },
   {
     title: "Trimming a headline",

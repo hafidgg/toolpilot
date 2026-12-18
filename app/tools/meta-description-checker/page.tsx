@@ -6,6 +6,13 @@ import RelatedTools from "@/components/RelatedTools";
 import RelatedGuide from "@/components/RelatedGuide";
 import HowToUse from "@/components/HowToUse";
 import Examples from "@/components/Examples";
+import { checkMetaDescription } from "@/lib/seo-calculations";
+import { countChars, metaWorkedExamples } from "@/lib/meta-description-examples";
+
+const SNIPPET_DOCS = "https://developers.google.com/search/docs/appearance/snippet";
+const TITLE_DOCS = "https://developers.google.com/search/docs/appearance/title-link";
+
+const gradeLabel = { empty: "Empty", short: "Short", good: "Within the rule of thumb", long: "Past the rule of thumb" } as const;
 
 export const metadata: Metadata = {
   title: "Meta Description Checker — Search Snippet Preview",
@@ -48,7 +55,12 @@ const faqItems = [
   {
     question: "Is there a minimum length that matters for SEO?",
     answer:
-      "There's no strict minimum, but a description under about 120 characters usually isn't using the available space to its full advantage. Aim for enough detail to earn the click while keeping the key message near the start, in case the snippet is truncated.",
+      "Google's documentation sets no minimum. Under about 120 characters the checker shows a neutral \"Short\" note, a rule of thumb meaning you may have room to add detail. A short, accurate description is fine; aim for enough detail to earn the click, with the key message near the start.",
+  },
+  {
+    question: "Can Google change my title or description?",
+    answer:
+      "Yes. Google's snippet documentation says snippets are \"primarily created from the page content itself\", and that the meta description is used sometimes, not always. Its title link documentation says Google Search \"might modify the title link\" if it determines that the page title doesn't reflect the page content. A clear, accurate title and description make it more likely your own wording is shown.",
   },
   {
     question: "Is this tool free?",
@@ -102,17 +114,91 @@ export default function MetaDescriptionCheckerPage() {
         <Examples items={exampleItems} />
       </div>
 
+      <section className="mt-20 max-w-2xl">
+        <h2 className="h2-section mb-4">What Google&apos;s documentation says about length</h2>
+        <div className="space-y-4 text-sm text-muted leading-relaxed">
+          <p>
+            Google&apos;s{" "}
+            <a href={SNIPPET_DOCS} rel="noopener noreferrer" className="text-accent hover:underline">snippet documentation</a>{" "}
+            states: &ldquo;There&apos;s no limit on how long a meta description can be, but the snippet is truncated in Google Search results as needed, typically to fit the device width.&rdquo; Its{" "}
+            <a href={TITLE_DOCS} rel="noopener noreferrer" className="text-accent hover:underline">title link documentation</a>{" "}
+            says the same about the <code>&lt;title&gt;</code> element: there&apos;s no length limit, and the title link is truncated as needed to fit the device width.
+          </p>
+          <p>
+            Neither page gives a character or pixel count. The ~155 characters this tool uses is a rule of thumb for keeping your main point visible on most screens, not a Google cutoff.
+          </p>
+          <p>
+            If you want to cap how much text Google shows, the snippet documentation points to the <code>max-snippet</code> robots meta directive, which lets you tell Google the maximum snippet length you want.
+          </p>
+        </div>
+      </section>
+
+      <section className="mt-20 max-w-2xl">
+        <h2 className="h2-section mb-4">Meta titles vs meta descriptions</h2>
+        <div className="space-y-4 text-sm text-muted leading-relaxed">
+          <p>
+            The title, set with the <code>&lt;title&gt;</code> element, is the clickable headline of a search result; Google calls it the title link. It should name the page in a few words, so someone scanning a list of results can tell at a glance what it is.
+          </p>
+          <p>
+            The meta description is the short summary that can appear under that headline. Its job is different: it answers &ldquo;why this page?&rdquo; by adding the details the title has no room for, such as what is covered, who it is for, or a concrete fact like a price or duration.
+          </p>
+          <p>
+            Google documents no length limit for either one, and truncates both to fit the device width. Titles are usually much shorter in practice because they are a headline, not a summary. Write the title first, then use the description to add information rather than repeat the title in longer form.
+          </p>
+        </div>
+      </section>
+
+      <section className="mt-20 max-w-2xl">
+        <h2 className="h2-section mb-4">Why Google may show something different</h2>
+        <div className="space-y-4 text-sm text-muted leading-relaxed">
+          <p>
+            Your meta description is a suggestion, not a guarantee. Google&apos;s documentation says snippets are &ldquo;primarily created from the page content itself&rdquo;, and that it uses the meta description sometimes, when it gives users a more accurate description of the page. The same page can show a different snippet for different searches.
+          </p>
+          <p>
+            Titles work the same way. Google&apos;s title link documentation says it might modify the title link if it determines the page title doesn&apos;t reflect the page content, and it lists other sources it can draw on, such as the main visible heading on the page.
+          </p>
+          <p>
+            The practical takeaway: write a title and description that accurately match the page. Wording that matches the content is the wording Google has the least reason to replace.
+          </p>
+        </div>
+      </section>
+
+      <section className="mt-20 max-w-2xl">
+        <h2 className="h2-section mb-4">Worked examples</h2>
+        <p className="text-sm text-muted leading-relaxed mb-6">
+          Three title and description pairs, with character counts calculated by the same code the checker uses.
+        </p>
+        <div className="space-y-6">
+          {metaWorkedExamples.map((ex) => {
+            const grade = checkMetaDescription(ex.description);
+            return (
+              <div key={ex.label} className="bg-raised border border-line-soft rounded-md p-4">
+                <div className="text-sm font-semibold text-ink mb-2">{ex.label}</div>
+                <p className="text-sm text-[#8AB4F8]">{ex.title}</p>
+                <p className="text-xs text-faint mt-1">Title: {countChars(ex.title)} characters</p>
+                <p className="text-sm text-muted mt-3 leading-snug">{ex.description}</p>
+                <p className="text-xs text-faint mt-1">
+                  Description: {grade.length} characters — {gradeLabel[grade.status]}
+                </p>
+                <p className="text-xs text-muted mt-3 leading-relaxed">{ex.note}</p>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
       <div className="mt-20 max-w-2xl">
         <h2 className="h2-section mb-4">
           Frequently asked questions
         </h2>
-        <Faq items={faqItems} />
+        <Faq items={faqItems} includeSchema={false} />
       </div>
 
       <div className="mt-20 max-w-2xl">
         <h2 className="h2-section mb-4">Limitations</h2>
         <div className="space-y-3 text-sm text-muted leading-relaxed">
-          <p>The ~155-character guideline is an approximation. Google&apos;s actual truncation point is based on pixel width, not a fixed character count, so the exact cutoff varies slightly depending on which letters you use — wider characters like &quot;W&quot; take up more visual space than narrow ones like &quot;i.&quot;</p>
+          <p>The ~155-character guideline is an approximation. Google truncates snippets to fit the screen width rather than at a fixed character count, and the exact cut-off varies by device and isn&apos;t specified by Google. Because it depends on width, wide letters like &quot;W&quot; use up the space faster than narrow ones like &quot;i&quot;.</p>
+          <p>The preview above is a simplified mock-up, not a render of Google&apos;s results page, and it doesn&apos;t show your page title. The checker counts characters only; it can&apos;t tell whether your description is accurate, unique or likely to be shown.</p>
         </div>
       </div>
 

@@ -1,3 +1,5 @@
+import { renderInlineText } from "@/components/InlineText";
+
 export interface ExampleItem {
   title: string;
   description?: string;
@@ -12,7 +14,7 @@ export default function Examples({ items }: { items: ExampleItem[] }) {
         <div key={i} className="bg-raised border border-line-soft rounded-md p-4">
           <div className="text-sm font-semibold text-ink mb-1.5">{item.title}</div>
           {item.description && (
-            <p className="text-xs text-muted leading-relaxed">{item.description}</p>
+            <p className="text-xs text-muted leading-relaxed">{renderInlineText(item.description)}</p>
           )}
           {item.input && (
             <div className="mt-3 space-y-2">

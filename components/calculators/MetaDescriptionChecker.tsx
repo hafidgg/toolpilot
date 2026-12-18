@@ -10,9 +10,9 @@ export default function MetaDescriptionChecker() {
   const statusColor =
     result.status === "good"
       ? "text-gain"
-      : result.status === "too-short"
-      ? "text-[#F5A623]"
-      : "text-loss";
+      : result.status === "long"
+      ? "text-loss"
+      : "text-muted";
 
   const ratio = Math.min(result.length / 155, 1);
 
@@ -30,7 +30,7 @@ export default function MetaDescriptionChecker() {
       <div className="mt-4 h-1.5 w-full bg-raised border border-line-soft rounded-full overflow-hidden">
         <div
           className={`h-full transition-all ${
-            result.status === "too-long" ? "bg-loss" : "bg-accent"
+            result.status === "long" ? "bg-loss" : "bg-accent"
           }`}
           style={{ width: `${ratio * 100}%` }}
         />
