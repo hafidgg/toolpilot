@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { checkMetaDescription } from "../seo-calculations";
+import { checkMetaDescription, checkPageTitle } from "../seo-calculations";
 import { countChars, metaWorkedExamples } from "../meta-description-examples";
 
 describe("checkMetaDescription grading", () => {
@@ -28,6 +28,34 @@ describe("checkMetaDescription grading", () => {
 
   it("counts code points, not UTF-16 units", () => {
     expect(checkMetaDescription("😀é").length).toBe(2);
+  });
+});
+
+describe("checkPageTitle grading", () => {
+  it("returns empty for no input", () => {
+    expect(checkPageTitle("").status).toBe("empty");
+  });
+
+  it("treats 1–60 characters as within the rule of thumb", () => {
+    expect(checkPageTitle("a").status).toBe("within");
+    expect(checkPageTitle("a".repeat(60)).status).toBe("within");
+  });
+
+  it("flags over 60 as longer than the rule of thumb", () => {
+    const r = checkPageTitle("a".repeat(61));
+    expect(r.status).toBe("long");
+    expect(r.message).toMatch(/rule of thumb/);
+    expect(r.message).toMatch(/may be cut off/);
+  });
+
+  it("never calls a title short", () => {
+    for (const n of [0, 1, 10, 60, 61]) {
+      expect(checkPageTitle("a".repeat(n)).message).not.toMatch(/short/i);
+    }
+  });
+
+  it("counts code points, not UTF-16 units", () => {
+    expect(checkPageTitle("😀é").length).toBe(2);
   });
 });
 

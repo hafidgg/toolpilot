@@ -27,8 +27,8 @@ export const metadata: Metadata = {
 };
 
 const howToSteps = [
-  { text: "Write or paste your draft meta description." },
-  { text: "Watch the character count and the live Google search preview update as you type." },
+  { text: "Write or paste your draft meta description, and a title if you have one." },
+  { text: "Watch the counts, estimated widths and search preview update as you type, and switch between narrow and wide." },
   { text: "Consider trimming past ~155 characters, a rule of thumb — Google truncates snippets to fit the device width." },
   { text: "Copy the final version into your page's meta description tag." },
 ];
@@ -63,6 +63,11 @@ const faqItems = [
       "Yes. Google's snippet documentation says snippets are \"primarily created from the page content itself\", and that the meta description is used sometimes, not always. Its title link documentation says Google Search \"might modify the title link\" if it determines that the page title doesn't reflect the page content. A clear, accurate title and description make it more likely your own wording is shown.",
   },
   {
+    question: "Does this tool show exactly how Google will cut my title?",
+    answer:
+      "No, it is an estimate. Google's title link documentation gives no length limit and no pixel width. Like snippets, which Google says are \"truncated in Google Search results as needed, typically to fit the device width\", titles are cut to suit the device, so the real cut-off can differ from the one shown here.",
+  },
+  {
     question: "Is this tool free?",
     answer:
       "Yes, completely free with no signup required.",
@@ -82,8 +87,8 @@ export default function MetaDescriptionCheckerPage() {
         categoryHref="/categories/seo-web-tools"
         title="Meta Description Checker"
       >
-        Write your meta description and see a live Google search preview
-          alongside the character count.
+        Write your title and meta description and see an illustrative search
+          preview alongside the character counts.
       </ToolPageHeader>
 
       <div className="mt-10">
@@ -97,9 +102,8 @@ export default function MetaDescriptionCheckerPage() {
             A meta description checker measures your draft description
             against the ~155-character recommended length, a rule of thumb
             (Google has no fixed limit and truncates snippets as needed,
-            typically to fit the device width), and shows a live preview of how the snippet
-            will actually appear. Writers and SEO practitioners use it to
-            avoid submitting a description that gets cut off mid-sentence.
+            typically to fit the device width), and shows an illustrative preview
+            of how the result may look. Add a title to check both together.
           </p>
         </div>
       </article>
@@ -131,6 +135,13 @@ export default function MetaDescriptionCheckerPage() {
             If you want to cap how much text Google shows, the snippet documentation points to the <code>max-snippet</code> robots meta directive, which lets you tell Google the maximum snippet length you want.
           </p>
         </div>
+      </section>
+
+      <section className="mt-20 max-w-2xl">
+        <h2 className="h2-section mb-4">How the width estimate works</h2>
+        <p className="text-sm text-muted leading-relaxed">
+          The checker measures your text with your browser&apos;s own font (Arial, or its default sans-serif), so results can differ from Google&apos;s. It then wraps the text into an illustrative box, one line for the title and two for the description, and marks what doesn&apos;t fit. A draft can be within a character rule of thumb and still overflow the narrow box.
+        </p>
       </section>
 
       <section className="mt-20 max-w-2xl">
@@ -197,8 +208,8 @@ export default function MetaDescriptionCheckerPage() {
       <div className="mt-20 max-w-2xl">
         <h2 className="h2-section mb-4">Limitations</h2>
         <div className="space-y-3 text-sm text-muted leading-relaxed">
-          <p>The ~155-character guideline is an approximation. Google truncates snippets to fit the screen width rather than at a fixed character count, and the exact cut-off varies by device and isn&apos;t specified by Google. Because it depends on width, wide letters like &quot;W&quot; use up the space faster than narrow ones like &quot;i&quot;.</p>
-          <p>The preview above is a simplified mock-up, not a render of Google&apos;s results page, and it doesn&apos;t show your page title. The checker counts characters only; it can&apos;t tell whether your description is accurate, unique or likely to be shown.</p>
+          <p>The ~60 and ~155-character guidelines are rules of thumb, and the pixel widths are estimates. Google specifies neither, and the real cut-off varies by device. Because it depends on width, wide letters like &quot;W&quot; use up the space faster than narrow ones like &quot;i&quot;.</p>
+          <p>The preview is a simplified mock-up, not a render of Google&apos;s results page: the font sizes, box widths and line counts are our choices. The checker can&apos;t tell whether your text is accurate, unique or likely to be shown.</p>
         </div>
       </div>
 

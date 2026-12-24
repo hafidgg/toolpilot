@@ -67,6 +67,34 @@ export function checkMetaDescription(text: string): MetaDescriptionResult {
   };
 }
 
+/** A common rule of thumb. Google documents no length limit for titles. */
+export const TITLE_RULE_OF_THUMB = 60;
+
+export interface PageTitleResult {
+  length: number;
+  status: "empty" | "within" | "long";
+  message: string;
+}
+
+export function checkPageTitle(text: string): PageTitleResult {
+  const length = Array.from(text).length;
+  if (length === 0) {
+    return { length, status: "empty", message: "Optional: add a title to see it in the preview." };
+  }
+  if (length <= TITLE_RULE_OF_THUMB) {
+    return {
+      length,
+      status: "within",
+      message: `Within the ~${TITLE_RULE_OF_THUMB}-character rule of thumb.`,
+    };
+  }
+  return {
+    length,
+    status: "long",
+    message: `Longer than the ~${TITLE_RULE_OF_THUMB}-character rule of thumb: may be cut off.`,
+  };
+}
+
 export interface KeywordDensityResult {
   keyword: string;
   occurrences: number;
